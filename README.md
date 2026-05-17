@@ -10,27 +10,34 @@
 
 <p align="center">
   <em>首页导航界面</em>
+  <br>
   <img src="static/img/introduce_project/项目首页.png" width="700">
   <br>
 </p>
 
 <p align="center">
   <em>电影列表、筛选、收藏功能</em>
+  <br>
   <img src="static/img/introduce_project/电影详细页.png" width="700">
+  <br>
   <img src="static/img/introduce_project/项目筛选功能.png" width="700">
+  <br>
   <img src="static/img/introduce_project/收藏页面.png" width="700">
   <br>
 </p>
 
 <p align="center">
   <em>电影类型统计与国家分布可视化</em>
+  <br>
   <img src="static/img/introduce_project/图表页.png" width="700">
+  <br>
   <img src="static/img/introduce_project/数据图表详细页面.png" width="700">
   <br>
 </p>
 
 <p align="center">
   <em>词云</em>
+  <br>
   <img src="static/img/introduce_project/词云.png" width="700">
   <br>
 </p>
