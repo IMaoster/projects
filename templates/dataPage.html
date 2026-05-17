@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>数据详情 - 图表汇总</title>
+  <link rel="stylesheet" href="../static/css/dataPage.css" />
+
+</head>
+<body>
+  <div class="topbar">
+    <a href="/" style="text-decoration:none;color:#0b6; font-weight:600">← 返回首页</a>
+    <h1>数据详情 — 图表汇总</h1>
+  </div>
+
+  <div class="container">
+    <div class="controls-row">
+      <button class="btn" onclick="reloadAll()">刷新所有图表</button>
+      <!-- 在模板里（render_template 渲染），推荐写法 -->
+      <button class="btn" onclick="openFull('{{ url_for('country_sunburst') }}')">在新窗口打开旭日图</button>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card bar1">
+        <h3 style="margin:0 0 8px 0;color:#0f172a">柱状图 A (bar)</h3>
+        <iframe src="{{ url_for('bar') }}" class="chart-iframe" title="bar chart"></iframe>
+      </div>
+
+      <div class="card bar2">
+        <h3 style="margin:0 0 8px 0;color:#0f172a">柱状图 B (bar2)</h3>
+        <iframe src="{{ url_for('bar2') }}" class="chart-iframe" title="bar2 chart"></iframe>
+      </div>
+
+      <div class="card sunburst">
+        <h3 style="margin:0 0 8px 0;color:#0f172a">全球分布旭日图</h3>
+        <!-- 旭日图占用更高的高度 -->
+        <iframe src="{{ url_for('country_sunburst') }}" class="chart-iframe chart-large" title="country sunburst"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关键：先把 JSON 地址注入全局变量 -->
+    <script src="{{ url_for('static', filename='js/dataPage.js') }}"></script>
+
+</body>
+</html>

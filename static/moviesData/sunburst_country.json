@@ -1,0 +1,167 @@
+{
+  "name": "全球",
+  "children": [
+    {
+      "name": "北美",
+      "children": [
+        {
+          "name": "美国",
+          "value": 141
+        },
+        {
+          "name": "加拿大",
+          "value": 8
+        },
+        {
+          "name": "墨西哥",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "欧洲",
+      "children": [
+        {
+          "name": "英国",
+          "value": 39
+        },
+        {
+          "name": "法国",
+          "value": 19
+        },
+        {
+          "name": "德国",
+          "value": 11
+        },
+        {
+          "name": "意大利",
+          "value": 9
+        },
+        {
+          "name": "西班牙",
+          "value": 3
+        },
+        {
+          "name": "瑞典",
+          "value": 2
+        },
+        {
+          "name": "波兰",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "亚洲",
+      "children": [
+        {
+          "name": "日本",
+          "value": 36
+        },
+        {
+          "name": "中国香港",
+          "value": 30
+        },
+        {
+          "name": "中国大陆",
+          "value": 26
+        },
+        {
+          "name": "韩国",
+          "value": 12
+        },
+        {
+          "name": "中国台湾",
+          "value": 9
+        }
+      ]
+    },
+    {
+      "name": "大洋洲",
+      "children": [
+        {
+          "name": "澳大利亚",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "name": "其他",
+      "children": [
+        {
+          "name": "新西兰",
+          "value": 3
+        },
+        {
+          "name": "瑞士",
+          "value": 3
+        },
+        {
+          "name": "印度",
+          "value": 2
+        },
+        {
+          "name": "黎巴嫩",
+          "value": 1
+        },
+        {
+          "name": "伊朗",
+          "value": 1
+        },
+        {
+          "name": "卡塔尔",
+          "value": 1
+        },
+        {
+          "name": "丹麦",
+          "value": 1
+        },
+        {
+          "name": "塞浦路斯",
+          "value": 1
+        },
+        {
+          "name": "奥地利",
+          "value": 1
+        },
+        {
+          "name": "希腊",
+          "value": 1
+        },
+        {
+          "name": "南非",
+          "value": 1
+        },
+        {
+          "name": "泰国",
+          "value": 1
+        },
+        {
+          "name": "匈牙利",
+          "value": 1
+        },
+        {
+          "name": "约旦",
+          "value": 1
+        },
+        {
+          "name": "爱尔兰",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "南美",
+      "children": [
+        {
+          "name": "巴西",
+          "value": 2
+        },
+        {
+          "name": "阿根廷",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

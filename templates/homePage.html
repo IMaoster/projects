@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>豆瓣电影 Top 250 - 首页详情</title>
+
+    <!-- 主样式（包含收藏按钮样式） -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/homePage.css') }}">
+</head>
+<body>
+    <div class="home-content">
+        <div class="movies-section">
+            <h2>豆瓣电影 Top 250 列表</h2>
+
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="搜索电影名称..." class="search-input">
+                <select id="year-filter" class="year-filter">
+                    <option value="">全部年份</option>
+                </select>
+                <select id="rating-filter" class="rating-filter">
+                    <option value="">全部评分</option>
+                    <option value="9.5">9.5分以上</option>
+                    <option value="9.0">9.0分以上</option>
+                    <option value="8.5">8.5分以上</option>
+                    <option value="8.0">8.0分以上</option>
+                </select>
+            </div>
+
+            <div class="movies-stats">
+                <span id="movies-count">加载中...</span>
+            </div>
+
+            <div id="movies-container" class="movies-container">
+                <div class="loading">正在加载电影数据...</div>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <div class="actions">
+            <a href="javascript:parent.location.reload()" class="back-link">刷新主页</a>
+        </div>
+    </div>
+
+    <!-- 注入 JSON 地址供脚本使用 -->
+    <script>
+        window.MOVIES_JSON_URL = "{{ url_for('static', filename='moviesData/douban_movies.json') }}";
+    </script>
+
+    <!-- 主脚本（包含渲染 + 收藏注入） -->
+    <script src="{{ url_for('static', filename='js/homePage.js') }}"></script>
+</body>
+</html>

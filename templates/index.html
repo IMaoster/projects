@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>豆瓣电影 Top 250</title>
+  <!-- 使用 Flask 模板 url_for 引入静态资源 -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index_css.css') }}" />
+  <base target="_blank">
+</head>
+<body>
+  <div class="page">
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <!-- 首页详情按钮 -->
+    <a href="{{ url_for('homePage') }}" class="home-detail-btn" title="首页详情" target="_blank">
+      <span>首页详情</span>
+    </a>
+
+    <!-- 数据详情按钮 -->
+    <a href="{{ url_for('dataPage') }}" class="data-detail-btn" title="数据详情" target="_blank">
+      <span>数据详情</span>
+    </a>
+
+    <!-- 悬浮 header -->
+    <header class="header">
+      <h1>豆瓣电影 Top 250</h1>
+      <p class="sub-title">基于豆瓣评分的经典电影榜单</p>
+    </header>
+
+    <!-- 功能导航 -->
+    <div class="function-nav-container">
+      <nav class="function-list">
+        <a href="#home" class="func-item active" data-page="home">首页</a>
+        <a href="#chart" class="func-item" data-page="chart">数据图表</a>
+        <a href="#wordcloud" class="func-item" data-page="wordcloud">词云</a>
+        <a href="#collection" class="func-item" data-page="collection">收藏</a>
+      </nav>
+    </div>
+
+    <!-- 主内容区 -->
+    <main class="content">
+      <div class="content-area">
+        <section id="home" class="page-section active">
+          <div id="iframe-container">
+            <div class="iframe-loader" id="iframe-loader">
+              <div class="loading-spinner"></div>
+              <p style="margin-top: 20px; color: white;">正在加载电影数据...</p>
+            </div>
+
+            <iframe
+              src="{{ url_for('homePage') }}"
+              class="home-iframe"
+              title="豆瓣电影 Top 250 首页"
+              id="main-iframe"
+              onload="onIframeLoad()"
+              onerror="onIframeError()"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </section>
+
+        <section id="chart" class="page-section">
+          <div id="data-iframe-container" style="position:relative; min-height:500px;">
+            <div class="iframe-loader" id="data-iframe-loader" style="display:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:10;">
+              <div class="loading-spinner"></div>
+              <p style="margin-top: 12px; color: #333;">正在加载数据详情...</p>
+            </div>
+
+            <iframe
+              src="{{ url_for('dataPage') }}"
+              class="home-iframe"
+              title="数据详情"
+              id="data-iframe"
+              onload="onDataIframeLoad()"
+              onerror="onDataIframeError()"
+              style="width:100%; height:720px; border:none; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
+            </iframe>
+          </div>
+        </section>
+
+        <!-- 词云区域（在页面中可见时渲染） -->
+        <section id="wordcloud" class="page-section">
+          <div class="wordcloud-wrapper">
+            <canvas id="actor-canvas" width="900" height="600"></canvas>
+          </div>
+          <!-- 词云库与数据、渲染脚本（放在 static/js/） -->
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.2.2/wordcloud2.min.js"></script>
+          <script src="{{ url_for('static', filename='js/actor_wordcloud_data.js') }}"></script>
+          <script src="{{ url_for('static', filename='js/render_actor_cloud.js') }}"></script>
+        </section>
+
+        <!-- 收藏区 id 已改为 collection -->
+        <section id="collection" class="page-section">
+          <h2>收藏</h2>
+          <p>这里放 TOP250 收藏的电影</p>
+        </section>
+      </div>
+
+      <!-- 电影卡片列表（由 index_js.js 渲染） -->
+      <ul id="movie-list" class="movie-list" aria-live="polite"></ul>
+    </main>
+  </div>
+
+  <!-- 主脚本（包含导航、iframe 控制、收藏逻辑、渲染接口等） -->
+  <script src="{{ url_for('static', filename='js/index_js.js') }}"></script>
+</body>
+</html>
